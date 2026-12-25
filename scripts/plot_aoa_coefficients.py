@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 LREF, LBODY, XREF = 0.06, 0.6, -0.3
 # alpha, Cd, Cl, Cm: final Fluent monitor values
-DATA = [(0, 0.42951, -0.00020, 0.000026), (2, 0.43411, 0.082055, 0.037087), (4, 0.44582, 0.166676, 0.074707),
+DATA = [(0, 0.42951, -0.00020, 0.000026), (2, 0.43411, 0.0820546, 0.037087), (4, 0.44582, 0.166676, 0.074707),
         (6, 0.46719, 0.257590, 0.113892), (8, 0.50075, 0.359820, 0.156229)]
 FIRST6 = (6, 0.45960, 0.245339, 0.054346)   # upstream boundary still at 4 degrees
 def derive(a, cd, cl, cm):

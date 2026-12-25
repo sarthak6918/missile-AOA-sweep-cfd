@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A missile body at Mach 2, from 0 to 8 degrees</title><meta name="description" content="Angle-of-attack sweep of an ogive-cylinder body at Mach 2 in Ansys Fluent"><style>
+:root{color-scheme:light;--ink:#15202b;--mute:#5a6672;--line:#d9dfe5;--band:#eef2f5;--acc:#1757ac}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main,header .in{max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 28px}h1{font:600 clamp(32px,5.4vw,50px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 14px;text-wrap:balance}
+.sub{font-size:20px;line-height:1.45;color:var(--mute);margin:0 0 18px}.by{font-size:14.5px;color:var(--mute);margin:0}
+h2{font:600 28px/1.25 Georgia,"Times New Roman",serif;margin:60px 0 12px;text-wrap:balance}p{margin:0 0 18px}
+ul{margin:0 0 20px;padding-left:22px}li{margin:0 0 9px}li::marker{color:var(--mute)}
+figure{margin:28px 0 30px}img{display:block;width:100%;height:auto}figcaption,caption{font-size:14.5px;line-height:1.5;color:var(--mute);margin-top:10px;text-align:left}
+.wide{width:min(960px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%)}
+.tw{overflow-x:auto;margin-top:22px;margin-bottom:30px}table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}caption{margin:0 0 10px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}thead th{white-space:normal;vertical-align:bottom;font-weight:600;font-size:13.5px;line-height:1.3;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:9px}
+.lab{background:var(--band);padding:30px 0 32px;margin:12px 0 44px}.lab .in{max-width:1000px;margin:0 auto;padding:0 20px}
+.lab h2{margin:0 0 4px;font-size:25px}.lab .hint{color:var(--mute);margin:0 0 18px;font-size:15.5px}
+.cs{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0 0 20px}.cs legend{font-size:14.5px;color:var(--mute);padding:0;margin-bottom:8px}
+.cs label{position:relative;cursor:pointer}.cs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cs span{display:block;min-width:58px;text-align:center;padding:9px 12px;background:#fff;border:1px solid #c3ccd4;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.cs input:hover+span{border-color:var(--ink)}.cs input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.cs input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pane{background:#fff;border-radius:8px;padding:16px;min-width:0}.pane h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.key{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:12px}.key b{flex:1;height:9px;font-weight:400}
+.st{display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:8px 34px;align-items:end;margin:18px 0 0}.st dt{font-size:13.5px;color:var(--mute)}.st dd{margin:0;font-size:24px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.st p{margin:0;font-size:16px;text-align:right}svg{display:block;width:100%;height:auto;touch-action:pan-y}svg text{font:12px "Segoe UI",system-ui,sans-serif;fill:var(--mute)}
+.rd{font-size:13.5px;color:var(--mute);margin:6px 0 0;min-height:20px;font-variant-numeric:tabular-nums}main:last-of-type{padding-bottom:80px}main:first-of-type{padding-bottom:22px}
+@media(max-width:760px){.g{grid-template-columns:1fr}.st{grid-template-columns:repeat(2,1fr);gap:12px}.st p{grid-column:1/-1;text-align:left}header{padding-top:40px}body{font-size:16.5px}.st dd{font-size:18px;white-space:nowrap}}
+@media print{.lab{display:none}figure,tr{break-inside:avoid}h2{break-after:avoid}}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
+.wipe{position:relative;overflow:hidden}.wipe img+img{position:absolute;inset:0;height:100%}.wipe i{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #15202b}
+.cmp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:14.5px}.cmp label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}.cmp input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0}.cmp input[type=range]{flex:1;min-width:180px;accent-color:var(--acc)}
+.first{margin-bottom:18px}.q{margin-bottom:10px}.q span{min-width:0;padding:6px 11px;font-size:14px}.hit{cursor:pointer}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1>A missile body at Mach&nbsp;2, from 0 to 8&nbsp;degrees</h1><p class="sub">An angle-of-attack sweep in Ansys Fluent, and the setup mistake that converged perfectly</p><p class="by">Sarthak Gadre, B.Tech Mechanical Engineering, NIT Surat  |  December 2026</p></div></header>
+<main><p>I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped the angle of attack from 0 to 8 degrees. Lift and pitching moment rise almost linearly, and the centre of pressure stays at about 46% of the body length from the nose.</p><p>The goal was a set of loads for structural and thermal work later. One of the 6° runs also taught me something about checking a converged result.</p></main>
+<section class="lab" aria-label="Angle explorer"><div class="in"><h2>Change the angle of attack</h2><p class="hint">Pick an angle to see the pressure around the body, on its surface, and what that does to the loads.</p>
+<fieldset class="cs"><legend>Angle of attack</legend>@@PICK@@</fieldset>
+<div class="pane first"><h3 id="ft"></h3><div class="wipe"><img id="im" alt=""><img id="i0" alt="" hidden><i id="ln" hidden></i></div><div class="key">20 kPa<b style="background:linear-gradient(90deg,@@RAMP@@)"></b>300 kPa</div>
+<div class="cmp"><label><input type="checkbox" id="cb">Compare with 0°</label><input type="range" id="rg" min="0" max="100" value="50" aria-label="How much of the 0 degree picture to show" hidden></div></div>
+<div class="g"><div class="pane"><h3>Static pressure on the body</h3><img id="ib" alt=""><p class="rd">Same colour scale. The windward side faces up, and the pale shape is Fluent’s reflection effect. The camera angle differs between pictures.</p></div>
+<div class="pane"><fieldset class="cs q" id="qs"><legend>Plot against angle</legend></fieldset><svg id="pl" viewBox="0 0 460 290" role="img"></svg><p class="rd">Click a point to jump to that angle.</p></div></div>
+<dl class="st" aria-live="polite"><div><dt>Lift, Cl</dt><dd id="cl"></dd></div><div><dt>Drag, Cd</dt><dd id="cd"></dd></div><div><dt>Moment, Cm</dt><dd id="cm"></dd></div><div><dt>Centre of pressure</dt><dd id="cp"></dd></div><p id="nt"></p></dl></div></section>
+<main><h2>What changes with angle</h2><p>The air comes from the right and slightly from below. As the angle grows, the nose shock gets stronger on the lower, windward side and weaker on top. That pressure difference is where the lift comes from.</p>
+<ul><li><strong>Lift and moment are nearly linear.</strong> Normal force per radian is about 2.8 at small angles and reaches 3.05 at 8°.</li><li><strong>Drag rises roughly with the angle squared</strong>, by about 0.001 per degree squared.</li><li><strong>The centre of pressure barely moves.</strong> With no fins, the body is statically unstable unless the centre of gravity is ahead of about x = −0.278 m, which is 46% of the length from the nose.</li></ul>
+<div class="tw"><table><caption>Results on the M2 mesh. Moment is taken about the middle of the body, x = −0.3 m.</caption><thead><tr><th scope="col">Angle (deg)</th><th scope="col">Cd</th><th scope="col">Cl</th><th scope="col">Cm</th><th scope="col">Normal force, CN</th><th scope="col">CN/α (per rad)</th><th scope="col">Centre of pressure (% from nose)</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
+<h2>The 6° run that looked fine but wasn’t</h2><p>My first 6° run converged to a flat moment coefficient of 0.054. The other angles pointed to about 0.114. Running 6° again from the 8° solution gave 0.114, right on the trend. At first I blamed the wake for settling into two different states.</p>
+<p>The Fluent log showed a simpler cause. The angle is set separately on three far-field boundaries, and the upstream one had been left at 4°.</p>
+<figure class="wide"><img src="@@CHECK@@" alt="Moment coefficient against iterations. With all three boundaries at 6 degrees it settles at 0.114. With the upstream boundary left at 4 degrees it settles at 0.054."><figcaption>Both runs start from the same 4° solution, and both go flat. Only one is set up correctly.</figcaption></figure>
+<p>I confirmed it by repeating both setups. With the mistake put back in, drag, lift and moment matched the first run exactly for all 40 iterations it completed before Fluent exited. With all three boundaries at 6°, the moment settled at 0.11389, the same as when coming down from 8°.</p><p>Flat monitors show that a run has converged. They don’t show that it was set up correctly.</p>
+<h2>Mesh check</h2><p>I repeated 4° on a finer mesh, with 335,268 cells instead of 124,153. Drag changed by −0.8%, lift by −2.6% and moment by +0.7%. The centre of pressure moved by less than 1&nbsp;mm. This is one angle only, so it is not a full grid-convergence study.</p>
+<h2>Setup</h2><ul><li>Solver: Ansys Fluent 2026 R1 Student, density-based implicit, Roe-FDS, second order, inviscid with the energy equation on.</li><li>Freestream: Mach 2, 101,325 Pa and 288.15 K.</li><li>Model: half body with a symmetry plane, blunt base, no fins.</li><li>Angle of attack: set by rotating the far-field flow direction, not the mesh. Each angle started from the previous solution.</li><li>Reference values: area 1.414 × 10⁻³ m² for the half model, length 0.06 m.</li></ul>
+<h2>Limits</h2><ul><li>Inviscid flow, so drag is pressure drag only. There is no skin friction and no heating.</li><li>The blunt-base wake isn’t realistic in an inviscid model, and base drag is probably over-predicted.</li><li>The far-field boundaries are only about 8 diameters to the side and 5 ahead of the nose.</li><li>There is no experimental data to compare with.</li></ul>
+<h2>What’s next</h2><p>A viscous SST k-omega run at one or two angles, for skin friction and wall heating. Then the wall pressure at 8° goes into Ansys Mechanical as a load case.</p><p>The data, contour pictures, geometry and scripts are <a href="https://github.com/sarthak6918/missile-AOA-sweep-cfd">on GitHub</a>.</p></main>
+<script>
+const C=@@DATA@@,$=s=>document.querySelector(s),W=460,H=290,L=48,R=16,T=12,B=44;
+const Q=[['cl','Lift','Cl',[0,.4],.1,1],['cd','Drag','Cd',[.42,.52],.02,2],['cm','Moment','Cm',[0,.18],.06,2],['cp','Centre of pressure','% of length from nose',[40,50],2,0]];
+let cur=C[3],q=Q[0];const neg=s=>s.replace('-','\u2212'),X=a=>L+a/8*(W-L-R),Y=v=>T+(q[3][1]-v)/(q[3][1]-q[3][0])*(H-T-B),val=(c,k)=>c[k]==null?'\u2013':k=='cp'?c.cp.toFixed(1)+'%':neg(c[k].toFixed(3).replace('-0.000','0.000'));
+Q.forEach((v,i)=>$('#qs').insertAdjacentHTML('beforeend',`<label><input type="radio" name="q"${i?'':' checked'}><span>${v[1]}</span></label>`));
+function plot(){let s='';for(let v=q[3][0];v<=q[3][1]+1e-9;v+=q[4])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e6ea"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(q[5])}</text>`;
+const p=C.filter(c=>c[q[0]]!=null);for(const c of C)s+=`<text x="${X(c.a)}" y="${H-B+20}" text-anchor="middle">${c.a}°</text>`;
+s+=`<text x="${W-R}" y="${H-5}" text-anchor="end">Angle of attack</text><path d="M${p.map(c=>X(c.a)+','+Y(c[q[0]])).join('L')}" fill="none" stroke="#1757ac" stroke-width="2"/>`;
+for(const c of p){const on=c==cur,x=X(c.a),y=Y(c[q[0]]);s+=`<g class="hit" data-a="${c.a}"><title>${c.a}°: ${val(c,q[0])}</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?8:5}" fill="${on?'#15202b':'#1757ac'}" stroke="#fff" stroke-width="2"/></g>`;
+if(on){const e=c.a==8?'end':c.a==0?'start':'middle',up=y>T+20;s+=`<text x="${x}" y="${up?y-15:y+26}" text-anchor="${e}" style="font-weight:600;font-size:14px;fill:#15202b">${val(c,q[0])}</text>`}}
+if(q[0]=='cp'&&cur.a==0)s+=`<text x="${X(0)+8}" y="${T+16}" style="fill:#15202b">Not defined at 0°, where there is no normal force</text>`;
+$('#pl').innerHTML=s;$('#pl').setAttribute('aria-label',`${q[1]} (${q[2]}) against angle: `+C.map(c=>`${c.a}° ${val(c,q[0])}`).join(', '))}
+function wipe(){const on=$('#cb').checked&&cur.a!=0,p=$('#rg').value;$('#cb').disabled=cur.a==0;$('#rg').hidden=$('#i0').hidden=$('#ln').hidden=!on;$('#i0').style.clipPath=`inset(0 ${100-p}% 0 0)`;$('#ln').style.left=`calc(${p}% - 1px)`;$('#ft').textContent='Static pressure on the symmetry plane'+(on?`: 0° on the left, ${cur.a}° on the right`:`, ${cur.a}°`)}
+function show(c){cur=c;$('#im').src=c.f;$('#im').alt=`Static pressure around the body at ${c.a} degrees. ${c.note}`;$('#ib').src=c.b;$('#ib').alt=`Static pressure on the body surface at ${c.a} degrees`;for(const k of ['cl','cd','cm','cp'])$('#'+k).textContent=val(c,k);$('#nt').textContent=c.note;document.querySelectorAll('[name=k]').forEach(n=>n.checked=n.value==c.a);wipe();plot()}
+$('#i0').src=C[0].f;$('#i0').alt='Static pressure around the body at 0 degrees';$('#cb').addEventListener('change',wipe);$('#rg').addEventListener('input',wipe);
+document.querySelectorAll('[name=k]').forEach((n,i)=>n.addEventListener('change',()=>show(C[i])));document.querySelectorAll('[name=q]').forEach((n,i)=>n.addEventListener('change',()=>{q=Q[i];plot()}));
+$('#pl').addEventListener('click',e=>{const g=e.target.closest('.hit');if(g)show(C.find(c=>c.a==g.dataset.a))});show(C[3]);
+</script></body></html>

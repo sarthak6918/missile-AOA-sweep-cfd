@@ -2,6 +2,12 @@
 
 I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped the angle of attack from 0 to 8 degrees. The goal was lift, drag, pitching moment and centre of pressure, to use as loads for structural and thermal work later.
 
+**[Open the interactive report](https://sarthak6918.github.io/missile-AOA-sweep-cfd/)** to switch between angles and compare the flow fields.
+
+![Static pressure around the body at all five angles](figures/contours_all_angles.png)
+
+*Static pressure on the symmetry plane, from Fluent. The air comes from the right and slightly from below. The nose shock gets stronger on the lower, windward side as the angle grows.*
+
 ![Lift, drag, pitching moment and centre of pressure against angle of attack](figures/missile_aoa_coefficients.png)
 
 *Coefficients against angle of attack. The hollow markers are a 6° run with a setup error, explained below. They are not part of the results.*
@@ -21,10 +27,6 @@ I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped th
 | 8 | 0.50075 | 0.35982 | 0.15623 | 0.4260 | 3.05 | 0.0220 | 46.3 |
 
 CN = Cl cos α + Cd sin α is the normal force on the body axes. CP offset = Cm × 0.06 / CN.
-
-![Static pressure on the symmetry plane at 6 degrees](figures/pressure_6deg.png)
-
-*Static pressure at 6°. The compression from the nose is stronger on the lower, windward side. The lowest pressure is at the blunt base.*
 
 ## The 6° run that looked fine but wasn't
 
@@ -85,21 +87,22 @@ Each angle started from the previous solution, without re-initialising.
 | Folder | Contents |
 |---|---|
 | `results/` | Full results table |
+| `contours/` | Pressure pictures from Fluent, 20 to 300 kPa: `field` is the symmetry plane, `body` is the missile surface |
 | `figures/` | Plots on this page |
+| `docs/` | The interactive report |
 | `data/monitors/` | Raw drag, lift and moment histories from Fluent |
 | `data/check_6deg/` | Moment histories from the two 6° check runs |
 | `cad/` | Body and enclosure geometry (STEP) |
-| `scripts/` | Python scripts that make the figures |
+| `scripts/` | Python scripts that make the figures and the report |
 
 The moment files are running logs, so some include iterations from other angles. The value for 0° is at iteration 1977, and for 2° at 2477. The first 6° run is iterations 2978 to 3856 in `m2_8deg_moment.out`.
 
 The Fluent case and data files are too large to include.
 
-## Rebuild the plots
+## Rebuild the plots and report
 
 ```
 pip install -r requirements.txt
 python scripts/plot_aoa_coefficients.py
+python scripts/build_report.py
 ```
-
-`scripts/plot_pressure_field.py` draws the pressure figure, but it needs the Fluent case and data files.
