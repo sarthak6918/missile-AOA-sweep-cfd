@@ -28,7 +28,7 @@ I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped th
 
 CN = Cl cos α + Cd sin α is the normal force on the body axes. CP offset = Cm × 0.6 / CN.
 
-**Correction, December 2026:** the first version of this page put the centre of pressure at about 46%. I had converted Cm with a length of 0.06 m, but Fluent's reference length was 0.6 m. Adding up the wall pressures directly gives 10 to 12%, which supports the corrected values. The Fluent coefficients themselves have not changed. I found this in the [structural study](https://github.com/sarthak6918/missile-skin-fea) that uses these loads.
+**Correction, December 2026:** the first version of this page put the centre of pressure at about 46%. I had converted Cm with a length of 0.06 m, but Fluent's reference length was 0.6 m. Adding up the wall pressures directly gives 10 to 12%, which supports the corrected values. The Fluent coefficients themselves have not changed. I found this in the [structural study](https://github.com/sarthak6918/missile-skin-FEA) that uses these loads.
 
 ## The 6° run that looked fine but wasn't
 
