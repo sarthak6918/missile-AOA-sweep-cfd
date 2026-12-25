@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+~$*
+# Fluent case, data and mesh files are too large for the repo
+*.cas.h5
+*.dat.h5
+*.msh.h5
+*.cas
+*.dat
+*.trn
