@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
-LREF, LBODY, XREF = 0.06, 0.6, -0.3
+LREF, LBODY, XREF = 0.6, 0.6, -0.3
 # alpha, Cd, Cl, Cm: final Fluent monitor values
 DATA = [(0, 0.42951, -0.00020, 0.000026), (2, 0.43411, 0.0820546, 0.037087), (4, 0.44582, 0.166676, 0.074707),
         (6, 0.46719, 0.257590, 0.113892), (8, 0.50075, 0.359820, 0.156229)]
@@ -33,9 +33,9 @@ for ax, (k, yl, t) in zip(axs.flat, [("Cl", "Lift coefficient Cl", "Lift"), ("Cd
     ax.plot([6], [bad[k]], "o", ms=8, mfc="white", mec=ORANGE, mew=1.8, zorder=4)
     ax.annotate("6° setup error\n(upstream boundary at 4°)", (6, bad[k]), xytext=(4, -9), textcoords="offset points", color=GREY, fontsize=8.5, va="top")
     style(ax, "Angle of attack α (deg)", yl, t); ax.set_xticks([r["alpha"] for r in p])
-axs[1, 1].set_ylim(45, 49)
+axs[1, 1].set_ylim(0, 35)
 fig.suptitle("Ogive-cylinder body at Mach 2, inviscid, M2 mesh", x=.01, ha="left", fontsize=12, color=INK)
-fig.text(.01, .005, "Ansys Fluent 2026 R1 Student. Half model, reference area 1.414e-3 m², length 0.06 m. Hollow marker: first 6° run, not used in the results.", color=GREY, fontsize=8)
+fig.text(.01, .005, "Ansys Fluent 2026 R1 Student. Half model, reference area 1.414e-3 m², length 0.6 m. Hollow marker: first 6° run, not used in the results.", color=GREY, fontsize=8)
 fig.tight_layout(rect=[0, .02, 1, .97]); fig.savefig(ROOT/"figures/missile_aoa_coefficients.png", facecolor="white")
 def read(p):
     out = []

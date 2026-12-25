@@ -15,18 +15,20 @@ I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped th
 ## What I found
 
 - **Lift and pitching moment rise almost linearly.** CN/α is about 2.8 per radian at small angles and reaches 3.05 at 8°.
-- **The centre of pressure barely moves.** It stays at about 46% of the body length from the nose at every angle. With no fins, the body is statically unstable unless the centre of gravity is ahead of about x = -0.278 m.
+- **The centre of pressure is close to the nose.** It moves back slowly, from 11.8% of the body length at 2° to 13.3% at 8°. With no fins, the body is statically unstable unless the centre of gravity is ahead of about x = -0.07 m.
 - **Drag rises roughly with α squared**, by about 0.001 per degree squared.
 
 | α (deg) | Cd | Cl | Cm | CN | CN/α (per rad) | CP ahead of moment centre (m) | CP from nose (% of length) |
 |---:|---:|---:|---:|---:|---:|---:|---:|
 | 0 | 0.42951 | -0.0002 | 0.00003 | – | – | – | – |
-| 2 | 0.43411 | 0.08205 | 0.03709 | 0.0972 | 2.78 | 0.0229 | 46.2 |
-| 4 | 0.44582 | 0.16668 | 0.07471 | 0.1974 | 2.83 | 0.0227 | 46.2 |
-| 6 | 0.46719 | 0.25759 | 0.11389 | 0.3050 | 2.91 | 0.0224 | 46.3 |
-| 8 | 0.50075 | 0.35982 | 0.15623 | 0.4260 | 3.05 | 0.0220 | 46.3 |
+| 2 | 0.43411 | 0.08205 | 0.03709 | 0.0972 | 2.78 | 0.229 | 11.8 |
+| 4 | 0.44582 | 0.16668 | 0.07471 | 0.1974 | 2.83 | 0.227 | 12.1 |
+| 6 | 0.46719 | 0.25759 | 0.11389 | 0.3050 | 2.91 | 0.224 | 12.7 |
+| 8 | 0.50075 | 0.35982 | 0.15623 | 0.4260 | 3.05 | 0.220 | 13.3 |
 
-CN = Cl cos α + Cd sin α is the normal force on the body axes. CP offset = Cm × 0.06 / CN.
+CN = Cl cos α + Cd sin α is the normal force on the body axes. CP offset = Cm × 0.6 / CN.
+
+**Correction, December 2026:** the first version of this page put the centre of pressure at about 46%. I had converted Cm with a length of 0.06 m, but Fluent's reference length was 0.6 m. Adding up the wall pressures directly gives 10 to 12%, which supports the corrected values. The Fluent coefficients themselves have not changed. I found this in the [structural study](https://github.com/sarthak6918/missile-skin-fea) that uses these loads.
 
 ## The 6° run that looked fine but wasn't
 
@@ -50,7 +52,7 @@ The saved cases for every result in the table have the right direction on all th
 | Cd | 0.44582 | 0.44206 | -0.8% |
 | Cl | 0.16668 | 0.16229 | -2.6% |
 | Cm | 0.07471 | 0.07522 | +0.7% |
-| CP (% of length from nose) | 46.2 | 46.1 | under 1 mm |
+| CP (% of length from nose) | 12.1 | 11.0 | about 7 mm |
 
 This is a check at one angle, not a full grid-convergence study. I'd quote about ±3% on lift and normal force, and ±1% on drag.
 
@@ -64,7 +66,7 @@ This is a check at one angle, not a full grid-convergence study. I'd quote about
 | Solver | Ansys Fluent 2026 R1 Student, density-based implicit, Roe-FDS, second order, inviscid, energy on, Courant number 5 |
 | Flow and drag direction | (-cos α, sin α, 0), set on all three far-field boundaries and the drag report |
 | Lift direction | (sin α, cos α, 0) |
-| Reference values | Area 1.414e-3 m² (half model), length 0.06 m |
+| Reference values | Area 1.414e-3 m² (half model), length 0.6 m |
 | Moment | About (-0.3, 0, 0), z axis |
 
 Each angle started from the previous solution, without re-initialising.
