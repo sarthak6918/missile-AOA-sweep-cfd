@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A missile body at Mach 2, from 0 to 8 degrees</title><meta name="description" content="Angle-of-attack sweep of an ogive-cylinder body at Mach 2 in Ansys Fluent"><style>
-:root{color-scheme:light;--ink:#15202b;--mute:#5a6672;--line:#d9dfe5;--band:#eef2f5;--acc:#1757ac}
+:root{color-scheme:light;--ink:#12332c;--mute:#52685f;--line:#d3dfd9;--band:#e4efe9;--acc:#0b7a5a}
 *{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 main,header .in{max-width:720px;margin:0 auto;padding:0 20px}
 header{padding:64px 0 28px}h1{font:600 clamp(32px,5.4vw,50px)/1.12 Georgia,"Times New Roman",serif;margin:0 0 14px;text-wrap:balance}
@@ -15,7 +15,7 @@ tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-
 .lab h2{margin:0 0 4px;font-size:25px}.lab .hint{color:var(--mute);margin:0 0 18px;font-size:15.5px}
 .cs{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0 0 20px}.cs legend{font-size:14.5px;color:var(--mute);padding:0;margin-bottom:8px}
 .cs label{position:relative;cursor:pointer}.cs input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.cs span{display:block;min-width:58px;text-align:center;padding:9px 12px;background:#fff;border:1px solid #c3ccd4;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.cs span{display:block;min-width:58px;text-align:center;padding:9px 12px;background:#fff;border:1px solid #b3c8be;border-radius:6px;font-weight:600;font-variant-numeric:tabular-nums}
 .cs input:hover+span{border-color:var(--ink)}.cs input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}.cs input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pane{background:#fff;border-radius:8px;padding:16px;min-width:0}.pane h3{margin:0 0 10px;font-size:15px;font-weight:600}
 .key{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:12px}.key b{flex:1;height:9px;font-weight:400}
@@ -25,9 +25,10 @@ tbody th i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-
 @media(max-width:760px){.g{grid-template-columns:1fr}.st{grid-template-columns:repeat(2,1fr);gap:12px}.st p{grid-column:1/-1;text-align:left}header{padding-top:40px}body{font-size:16.5px}.st dd{font-size:18px;white-space:nowrap}}
 @media print{.lab{display:none}figure,tr{break-inside:avoid}h2{break-after:avoid}}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
-.wipe{position:relative;overflow:hidden}.wipe img+img{position:absolute;inset:0;height:100%}.wipe i{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #15202b}
+.wipe{position:relative;overflow:hidden}.wipe img+img{position:absolute;inset:0;height:100%}.wipe i{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #12332c}
 .cmp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:14.5px}.cmp label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px}.cmp input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);margin:0}.cmp input[type=range]{flex:1;min-width:180px;accent-color:var(--acc)}
 .first{margin-bottom:18px}.q{margin-bottom:10px}.q span{min-width:0;padding:6px 11px;font-size:14px}.hit{cursor:pointer}[hidden]{display:none!important}
+header{background:#12332c;padding-bottom:34px;margin-bottom:34px}header h1{color:#fff}header .sub{color:#cfe3da}header .by{color:#a9c6ba}a{color:var(--acc)}h2{color:#0b5a44}
 </style></head><body>
 <header><div class="in"><h1>A missile body at Mach&nbsp;2, from 0 to 8&nbsp;degrees</h1><p class="sub">An angle-of-attack sweep in Ansys Fluent, and the setup mistake that converged perfectly</p><p class="by">Sarthak Gadre, B.Tech Mechanical Engineering, NIT Surat  |  December 2026</p></div></header>
 <main><p>I ran a 0.6 m long, 0.06 m diameter ogive-cylinder body at Mach 2 and stepped the angle of attack from 0 to 8 degrees. Lift and pitching moment rise almost linearly, and the centre of pressure sits close to the nose, at about 12 to 13% of the body length.</p><p>The goal was a set of loads for structural and thermal work later. One of the 6° runs also taught me something about checking a converged result.</p></main>
@@ -55,12 +56,12 @@ const C=@@DATA@@,$=s=>document.querySelector(s),W=460,H=290,L=48,R=16,T=12,B=44;
 const Q=[['cl','Lift','Cl',[0,.4],.1,1],['cd','Drag','Cd',[.42,.52],.02,2],['cm','Moment','Cm',[0,.18],.06,2],['cp','Centre of pressure','% of length from nose',[0,20],5,0]];
 let cur=C[3],q=Q[0];const neg=s=>s.replace('-','\u2212'),X=a=>L+a/8*(W-L-R),Y=v=>T+(q[3][1]-v)/(q[3][1]-q[3][0])*(H-T-B),val=(c,k)=>c[k]==null?'\u2013':k=='cp'?c.cp.toFixed(1)+'%':neg(c[k].toFixed(3).replace('-0.000','0.000'));
 Q.forEach((v,i)=>$('#qs').insertAdjacentHTML('beforeend',`<label><input type="radio" name="q"${i?'':' checked'}><span>${v[1]}</span></label>`));
-function plot(){let s='';for(let v=q[3][0];v<=q[3][1]+1e-9;v+=q[4])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e1e6ea"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(q[5])}</text>`;
+function plot(){let s='';for(let v=q[3][0];v<=q[3][1]+1e-9;v+=q[4])s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#dce7e1"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(q[5])}</text>`;
 const p=C.filter(c=>c[q[0]]!=null);for(const c of C)s+=`<text x="${X(c.a)}" y="${H-B+20}" text-anchor="middle">${c.a}°</text>`;
-s+=`<text x="${W-R}" y="${H-5}" text-anchor="end">Angle of attack</text><path d="M${p.map(c=>X(c.a)+','+Y(c[q[0]])).join('L')}" fill="none" stroke="#1757ac" stroke-width="2"/>`;
-for(const c of p){const on=c==cur,x=X(c.a),y=Y(c[q[0]]);s+=`<g class="hit" data-a="${c.a}"><title>${c.a}°: ${val(c,q[0])}</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?8:5}" fill="${on?'#15202b':'#1757ac'}" stroke="#fff" stroke-width="2"/></g>`;
-if(on){const e=c.a==8?'end':c.a==0?'start':'middle',up=y>T+20;s+=`<text x="${x}" y="${up?y-15:y+26}" text-anchor="${e}" style="font-weight:600;font-size:14px;fill:#15202b">${val(c,q[0])}</text>`}}
-if(q[0]=='cp'&&cur.a==0)s+=`<text x="${X(0)+8}" y="${T+16}" style="fill:#15202b">Not defined at 0°, where there is no normal force</text>`;
+s+=`<text x="${W-R}" y="${H-5}" text-anchor="end">Angle of attack</text><path d="M${p.map(c=>X(c.a)+','+Y(c[q[0]])).join('L')}" fill="none" stroke="#0b7a5a" stroke-width="2"/>`;
+for(const c of p){const on=c==cur,x=X(c.a),y=Y(c[q[0]]);s+=`<g class="hit" data-a="${c.a}"><title>${c.a}°: ${val(c,q[0])}</title><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?8:5}" fill="${on?'#12332c':'#0b7a5a'}" stroke="#fff" stroke-width="2"/></g>`;
+if(on){const e=c.a==8?'end':c.a==0?'start':'middle',up=y>T+20;s+=`<text x="${x}" y="${up?y-15:y+26}" text-anchor="${e}" style="font-weight:600;font-size:14px;fill:#12332c">${val(c,q[0])}</text>`}}
+if(q[0]=='cp'&&cur.a==0)s+=`<text x="${X(0)+8}" y="${T+16}" style="fill:#12332c">Not defined at 0°, where there is no normal force</text>`;
 $('#pl').innerHTML=s;$('#pl').setAttribute('aria-label',`${q[1]} (${q[2]}) against angle: `+C.map(c=>`${c.a}° ${val(c,q[0])}`).join(', '))}
 function wipe(){const on=$('#cb').checked&&cur.a!=0,p=$('#rg').value;$('#cb').disabled=cur.a==0;$('#rg').hidden=$('#i0').hidden=$('#ln').hidden=!on;$('#i0').style.clipPath=`inset(0 ${100-p}% 0 0)`;$('#ln').style.left=`calc(${p}% - 1px)`;$('#ft').textContent='Static pressure on the symmetry plane'+(on?`: 0° on the left, ${cur.a}° on the right`:`, ${cur.a}°`)}
 function show(c){cur=c;$('#im').src=c.f;$('#im').alt=`Static pressure around the body at ${c.a} degrees. ${c.note}`;$('#ib').src=c.b;$('#ib').alt=`Static pressure on the body surface at ${c.a} degrees`;for(const k of ['cl','cd','cm','cp'])$('#'+k).textContent=val(c,k);$('#nt').textContent=c.note;document.querySelectorAll('[name=k]').forEach(n=>n.checked=n.value==c.a);wipe();plot()}

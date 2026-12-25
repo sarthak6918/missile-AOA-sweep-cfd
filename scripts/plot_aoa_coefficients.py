@@ -19,7 +19,7 @@ rows = [derive(*d) for d in DATA]; bad = derive(*FIRST6)
 with open(ROOT/"results/missile_aoa_results_M2_mach2.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n"); w.writeheader()
     for r in rows: w.writerow({k: round(v, 5) if isinstance(v, float) else v for k, v in r.items()})
-BLUE, ORANGE, INK, GREY = "#257de0", "#f47230", "#191919", "#666666"
+BLUE, ORANGE, INK, GREY = "#0b7a5a", "#d9622b", "#12332c", "#666666"
 def style(ax, x, y, title):
     ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color=INK); ax.set_xlabel(x, color=GREY); ax.set_ylabel(y, color=GREY)
     ax.grid(color="#e6e6e6", lw=.8); ax.set_axisbelow(True); ax.spines[["top", "right"]].set_visible(False)
